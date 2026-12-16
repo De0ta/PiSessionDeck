@@ -8,7 +8,7 @@ export function isBrowserTrigger(data: string, text: string, autocomplete: boole
 export class BrowserEditor extends CustomEditor {
   private readonly openBrowser: () => void;
   constructor(tui: TUI, theme: EditorTheme, keybindings: KeybindingsManager, openBrowser: () => void) {
-    super(tui, theme, keybindings);
+    super(tui, theme, keybindings, { embedWorkingStatus: true });
     this.openBrowser = openBrowser;
   }
   override handleInput(data: string): void {
