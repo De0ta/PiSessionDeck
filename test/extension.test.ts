@@ -87,6 +87,10 @@ test("真实Pi加载器加载入口；编辑器桥接已注册命令，保留文
   editor.handleInput("\r");
   assert.equal(submitted, "draft");
   const custom = editor as CustomEditor;
+  assert.equal(custom.embedWorkingStatus, true, "working status embeds in the editor top border");
+  custom.setWorkingStatusIndicator({ renderInBorder: () => "working", renderSpinnerInBorder: () => "working" } as unknown as Parameters<CustomEditor["setWorkingStatusIndicator"]>[0]);
+  assert.match(custom.render(40)[0]!.replace(/\x1b\[[0-9;]*m/g, ""), /working/);
+  custom.setWorkingStatusIndicator(undefined);
   custom.setText("");
   custom.setAutocompleteProvider({
     getSuggestions: async () => ({ items: [{ value: "alpha", label: "alpha" }, { value: "beta", label: "beta" }], prefix: "" }),
